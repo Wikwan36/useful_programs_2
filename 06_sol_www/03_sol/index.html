@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symulacja rzutu ukośnego</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef3f9;
+    color: #1e293b;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #1d4ed8;
+}
+
+.panel {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 15px 0;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: #2563eb;
+}
+
+.value {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+button {
+    border: 0;
+    padding: 11px 20px;
+    margin: 5px;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+canvas {
+    width: 100%;
+    background: #f8fbff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.stat {
+    background: #eff6ff;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    color: #1d4ed8;
+    font-size: 21px;
+    margin-top: 8px;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 12px;
+}
+
+.dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 20px;
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🚀 Symulacja rzutu ukośnego</h1>
+
+<div class="panel">
+    <h2>Parametry rzutu</h2>
+
+    <div class="controls">
+
+        <div>
+            <label>Prędkość początkowa:
+                <span class="value" id="vLabel">25 m/s</span>
+            </label>
+            <input type="range" id="v0" min="5" max="60" value="25">
+        </div>
+
+        <div>
+            <label>Kąt wyrzutu:
+                <span class="value" id="aLabel">45°</span>
+            </label>
+            <input type="range" id="angle" min="5" max="85" value="45">
+        </div>
+
+        <div>
+            <label>Wysokość początkowa:
+                <span class="value" id="hLabel">2 m</span>
+            </label>
+            <input type="range" id="height" min="0" max="30" value="2">
+        </div>
+
+    </div>
+
+    <p>
+        <button onclick="start()">▶ Start</button>
+        <button onclick="pause()">⏸ Pauza</button>
+        <button onclick="reset()">↻ Reset</button>
+    </p>
+</div>
+
+<div class="panel">
+    <h2>Tor lotu pocisku</h2>
+
+    <canvas id="canvas" width="900" height="420"></canvas>
+
+    <div class="legend">
+        <span><i class="dot" style="background:#ef4444"></i> Prędkość</span>
+        <span><i class="dot" style="background:#16a34a"></i> Przyspieszenie</span>
+        <span><i class="dot" style="background:#2563eb"></i> Tor lotu</span>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Parametry fizyczne</h2>
+
+    <div class="stats">
+        <div class="stat">
+            Czas lotu
+            <strong id="time">0.00 s</strong>
+        </div>
+
+        <div class="stat">
+            Zasięg
+            <strong id="range">0.00 m</strong>
+        </div>
+
+        <div class="stat">
+            Maksymalna wysokość
+            <strong id="maxHeight">0.00 m</strong>
+        </div>
+
+        <div class="stat">
+            Aktualny czas
+            <strong id="currentTime">0.00 s</strong>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <h2>Wektory prędkości i przyspieszenia</h2>
+
+    <p>Prędkość pozioma (Vx): <strong id="vx">0 m/s</strong></p>
+    <p>Prędkość pionowa (Vy): <strong id="vy">0 m/s</strong></p>
+    <p>Prędkość całkowita (V): <strong id="speed">0 m/s</strong></p>
+    <p>Przyspieszenie poziome (ax): <strong>0 m/s²</strong></p>
+    <p>Przyspieszenie pionowe (ay): <strong>-9.81 m/s²</strong></p>
+</div>
+
+<div class="panel">
+    <h2>Wzory fizyczne</h2>
+    <p>Ruch poziomy: x = v₀ · cos(α) · t</p>
+    <p>Ruch pionowy: y = h₀ + v₀ · sin(α) · t - ½gt²</p>
+    <p>Prędkość pozioma: vx = v₀ · cos(α)</p>
+    <p>Prędkość pionowa: vy = v₀ · sin(α) - gt</p>
+    <p>Przyspieszenie: ay = -g</p>
+    <p>Przyjmujemy g = 9,81 m/s² i pomijamy opór powietrza.</p>
+</div>
+
+<footer>
+    Interaktywna lekcja fizyki – rzut ukośny
+</footer>
+
+</div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const vInput = document.getElementById("v0");
+const aInput = document.getElementById("angle");
+const hInput = document.getElementById("height");
+
+const g = 9.81;
+
+let t = 0;
+let running = false;
+let lastFrame = 0;
+let animationId = null;
+
+function parameters() {
+    const v = Number(vInput.value);
+    const angle = Number(aInput.value) * Math.PI / 180;
+    const h = Number(hInput.value);
+
+    const vx = v * Math.cos(angle);
+    const vy = v * Math.sin(angle);
+
+    const flightTime = (vy + Math.sqrt(vy * vy + 2 * g * h)) / g;
+    const range = vx * flightTime;
+    const maxHeight = h + vy * vy / (2 * g);
+
+    return {v, angle, h, vx, vy, flightTime, range, maxHeight};
+}
+
+function updateLabels() {
+    const p = parameters();
+
+    document.getElementById("vLabel").textContent =
+        p.v + " m/s";
+
+    document.getElementById("aLabel").textContent =
+        aInput.value + "°";
+
+    document.getElementById("hLabel").textContent =
+        hInput.value + " m";
+
+    document.getElementById("time").textContent =
+        p.flightTime.toFixed(2) + " s";
+
+    document.getElementById("range").textContent =
+        p.range.toFixed(2) + " m";
+
+    document.getElementById("maxHeight").textContent =
+        p.maxHeight.toFixed(2) + " m";
+
+    if (!running) draw();
+}
+
+function position(p, time) {
+    return {
+        x: p.vx * time,
+        y: p.h + p.vy * time - 0.5 * g * time * time,
+        vx: p.vx,
+        vy: p.vy - g * time
+    };
+}
+
+function drawArrow(x, y, dx, dy, color, label) {
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 3;
+
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + dx, y + dy);
+    ctx.stroke();
+
+    const angle = Math.atan2(dy, dx);
+    const size = 9;
+
+    ctx.beginPath();
+    ctx.moveTo(x + dx, y + dy);
+    ctx.lineTo(
+        x + dx - size * Math.cos(angle - 0.5),
+        y + dy - size * Math.sin(angle - 0.5)
+    );
+    ctx.lineTo(
+        x + dx - size * Math.cos(angle + 0.5),
+        y + dy - size * Math.sin(angle + 0.5)
+    );
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.font = "bold 13px Arial";
+    ctx.fillText(label, x + dx + 8, y + dy - 8);
+}
+
+function draw() {
+    const p = parameters();
+
+    const W = canvas.width;
+    const H = canvas.height;
+
+    ctx.clearRect(0, 0, W, H);
+
+    const maxX = Math.max(p.range * 1.15, 10);
+    const maxY = Math.max(p.maxHeight * 1.25, 10);
+
+    const margin = 55;
+    const scaleX = (W - 2 * margin) / maxX;
+    const scaleY = (H - 2 * margin) / maxY;
+    const scale = Math.min(scaleX, scaleY);
+
+    const groundY = H - margin;
+
+    function screen(x, y) {
+        return {
+            x: margin + x * scale,
+            y: groundY - y * scale
+        };
+    }
+
+    // Siatka
+    ctx.strokeStyle = "#e2e8f0";
+    ctx.lineWidth = 1;
+
+    for (let x = 0; x <= maxX; x += Math.max(1, Math.ceil(maxX / 10))) {
+        const pos = screen(x, 0);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, margin);
+        ctx.lineTo(pos.x, groundY);
+        ctx.stroke();
+    }
+
+    // Podłoże
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(margin, groundY);
+    ctx.lineTo(W - margin, groundY);
+    ctx.stroke();
+
+    // Tor lotu
+    ctx.strokeStyle = "#2563eb";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+
+    const steps = 150;
+    const endTime = p.flightTime * Math.min(t / p.flightTime, 1);
+
+    for (let i = 0; i <= steps; i++) {
+        const time = p.flightTime * i / steps;
+
+        if (time > endTime) break;
+
+        const pos = position(p, time);
+        const point = screen(pos.x, Math.max(0, pos.y));
+
+        if (i === 0) ctx.moveTo(point.x, point.y);
+        else ctx.lineTo(point.x, point.y);
+    }
+
+    ctx.stroke();
+
+    // Punkt początkowy
+    const startPoint = screen(0, p.h);
+
+    ctx.fillStyle = "#16a34a";
+    ctx.beginPath();
+    ctx.arc(startPoint.x, startPoint.y, 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Aktualne położenie
+    const current = position(p, Math.min(t, p.flightTime));
+    const point = screen(current.x, Math.max(0, current.y));
+
+    ctx.fillStyle = "#f97316";
+    ctx.beginPath();
+    ctx.arc(point.x, point.y, 9, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Wektory prędkości
+    const factor = 2.5;
+
+    drawArrow(
+        point.x, point.y,
+        current.vx * factor,
+        -current.vy * factor,
+        "#ef4444",
+        "v"
+    );
+
+    drawArrow(
+        point.x, point.y,
+        0,
+        g * factor,
+        "#16a34a",
+        "a = g"
+    );
+
+    // Opisy osi
+    ctx.fillStyle = "#334155";
+    ctx.font = "14px Arial";
+    ctx.fillText("x [m]", W - 65, groundY + 25);
+    ctx.fillText("y [m]", 8, margin - 10);
+
+    // Aktualne wartości
+    document.getElementById("currentTime").textContent =
+        Math.min(t, p.flightTime).toFixed(2) + " s";
+
+    document.getElementById("vx").textContent =
+        current.vx.toFixed(2) + " m/s";
+
+    document.getElementById("vy").textContent =
+        current.vy.toFixed(2) + " m/s";
+
+    document.getElementById("speed").textContent =
+        Math.hypot(current.vx, current.vy).toFixed(2) + " m/s";
+}
+
+function start() {
+    if (t >= parameters().flightTime) t = 0;
+
+    running = true;
+    lastFrame = 0;
+
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+    }
+
+    animationId = requestAnimationFrame(animate);
+}
+
+function pause() {
+    running = false;
+
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+        animationId = null;
+    }
+}
+
+function reset() {
+    pause();
+    t = 0;
+    draw();
+}
+
+function animate(timestamp) {
+    if (!running) return;
+
+    if (!lastFrame) lastFrame = timestamp;
+
+    const delta = Math.min((timestamp - lastFrame) / 1000, 0.05);
+    lastFrame = timestamp;
+
+    t += delta;
+
+    if (t >= parameters().flightTime) {
+        t = parameters().flightTime;
+        running = false;
+    }
+
+    draw();
+
+    if (running) {
+        animationId = requestAnimationFrame(animate);
+    } else {
+        animationId = null;
+    }
+}
+
+[vInput, aInput, hInput].forEach(input => {
+    input.addEventListener("input", () => {
+        pause();
+        t = 0;
+        updateLabels();
+    });
+});
+
+updateLabels();
+</script>
+
+</body>
+</html>
