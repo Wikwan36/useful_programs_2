@@ -1,0 +1,214 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Kompilacja: pdflatex czarne_dziury.tex (uruchom dwukrotnie dla spisu treści)
+% Plik czarna_dziura.png powinien znajdować się w tym samym katalogu co ten plik.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+
+\definecolor{navy}{RGB}{18,45,86}
+\definecolor{blueaccent}{RGB}{55,105,170}
+\definecolor{pale}{RGB}{232,240,250}
+\setbeamercolor{structure}{fg=blueaccent}
+\setbeamercolor{frametitle}{bg=navy,fg=white}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{block title}{bg=navy,fg=white}
+\setbeamercolor{block body}{bg=pale,fg=black}
+\setbeamercolor{alertblock title}{bg=red!75!black,fg=white}
+\setbeamercolor{alertblock body}{bg=red!7,fg=black}
+\setbeamercolor{exampleblock title}{bg=blueaccent!85!black,fg=white}
+\setbeamercolor{exampleblock body}{bg=blueaccent!8,fg=black}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize item}[circle]
+\setbeamertemplate{enumerate item}[circle]
+\setbeamercolor{subtitle}{fg=blue}
+\setbeamercolor{title}{fg=blue}
+
+\title{Czarne dziury}
+\subtitle{Tajemnice najbardziej ekstremalnych obiektów we Wszechświecie}
+\author{Wiktor Nowak}
+\institute{Prezentacja z fizyki}
+\date{19 listopada 2026}
+
+\begin{document}
+
+% 1. Slajd tytułowy
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-0.7cm}
+  \begin{center}
+    \includegraphics[width=0.58\textwidth,height=3.0cm,keepaspectratio]{czarna_dziura.png}
+  \end{center}
+\end{frame}
+
+% 2. Spis treści
+\begin{frame}
+  \frametitle{Spis treści}
+  \tableofcontents
+\end{frame}
+
+\section{Podstawowe informacje}
+% 3. Wprowadzenie i kolumny
+\begin{frame}
+  \frametitle{Czym są czarne dziury?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}
+        \item Czarne dziury są obszarami czasoprzestrzeni o bardzo silnej grawitacji.
+        \item Z odpowiednio bliskiego obszaru nie może uciec nawet światło.
+        \item Ich istnienie wynika z równań ogólnej teorii względności.
+      \end{itemize}
+      \begin{block}{Najważniejsze pojęcie}
+        \textbf{Horyzont zdarzeń} to granica, zza której nie można już wysłać sygnału na zewnątrz.
+      \end{block}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{czarna_dziura.png}
+      \scriptsize Ilustracja czarnej dziury z dyskiem akrecyjnym.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 4. Horyzont zdarzeń
+\begin{frame}
+  \frametitle{Horyzont zdarzeń i osobliwość}
+  \begin{block}{Horyzont zdarzeń}
+    Powierzchnia, która oddziela obszar, z którego można uciec, od obszaru, z którego nie wydostanie się żadna informacja.
+  \end{block}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.88, every node/.style={font=\small}]
+    \fill[blue!8] (-4,-1.15) rectangle (4,1.15);
+    \draw[blueaccent,thick] (0,0) circle (1.05);
+    \fill[black] (0,0) circle (0.73);
+    \draw[-{Latex[length=3mm]},thick,blueaccent] (2.9,0.75) -- (1.15,0.55);
+    \node[anchor=west] at (2.95,0.78) {horyzont zdarzeń};
+    \node[white] at (0,0) {czarna dziura};
+    \draw[-{Latex[length=3mm]},thick] (-3,-0.65) -- (-1.35,-0.35);
+    \node[anchor=east] at (-3.05,-0.72) {światło może uciec};
+  \end{tikzpicture}
+  \end{center}
+  \begin{alertblock}{Uwaga}
+    Horyzont zdarzeń nie jest materialną powierzchnią — to granica określona przez geometrię czasoprzestrzeni.
+  \end{alertblock}
+\end{frame}
+
+\section{Powstawanie i rodzaje}
+% 5. Powstawanie
+\begin{frame}
+  \frametitle{Jak powstają czarne dziury?}
+  Najbardziej znany mechanizm to grawitacyjne zapadanie się masywnej gwiazdy po wyczerpaniu paliwa jądrowego.
+  \begin{enumerate}
+    \item W jądrze gwiazdy kończy się paliwo podtrzymujące reakcje termojądrowe.
+    \item Ciśnienie nie równoważy już siły grawitacji.
+    \item Jądro zapada się; jeśli jego masa jest odpowiednio duża, powstaje czarna dziura.
+  \end{enumerate}
+  \begin{exampleblock}{Inne możliwości}
+    Czarne dziury mogą również rosnąć przez łączenie się z innymi obiektami i pochłanianie otaczającej materii.
+  \end{exampleblock}
+\end{frame}
+
+% 6. Rodzaje
+\begin{frame}
+  \frametitle{Rodzaje czarnych dziur}
+  \begin{itemize}
+    \item \textbf{Gwiezdne} — powstają w wyniku zapadania się masywnych gwiazd.
+    \item \textbf{Pośrednie} — mają masy większe niż gwiezdne, ale mniejsze niż supermasywne.
+    \item \textbf{Supermasywne} — znajdują się zwykle w centrach galaktyk.
+  \end{itemize}
+  \vspace{0.2cm}
+  \begin{center}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Typ} & \textbf{Przybliżona masa} & \textbf{Przykład / miejsce}\\
+    \midrule
+    Gwiezdna & kilka--kilkadziesiąt $M_\odot$ & układy podwójne\\
+    Pośrednia & $10^2$--$10^5 M_\odot$ & kandydaci obserwacyjni\\
+    Supermasywna & $10^6$--$10^{10} M_\odot$ & centra galaktyk\\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\section{Właściwości i obserwacje}
+% 7. Wzór
+\begin{frame}
+  \frametitle{Promień Schwarzschilda}
+  Dla nierotującej, nienaładowanej czarnej dziury promień horyzontu zdarzeń opisuje wzór:
+  \[
+    R_s = \frac{2GM}{c^2}
+  \]
+  gdzie $G$ oznacza stałą grawitacji, $M$ — masę obiektu, a $c$ — prędkość światła.
+  \begin{exampleblock}{Przykład}
+    Dla masy równej masie Słońca promień Schwarzschilda wynosi około $2{,}95\,\text{km}$.
+  \end{exampleblock}
+  \begin{alertblock}{Ważne}
+    Promień Schwarzschilda rośnie proporcjonalnie do masy czarnej dziury.
+  \end{alertblock}
+\end{frame}
+
+% 8. Obserwacje
+\begin{frame}
+  \frametitle{Jak obserwujemy czarne dziury?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.53\textwidth}
+      \begin{itemize}
+        \item Analizujemy ruch gwiazd i gazu w pobliżu niewidocznego obiektu.
+        \item Rejestrujemy promieniowanie emitowane przez gorącą materię w dysku akrecyjnym.
+        \item Wykrywamy fale grawitacyjne powstające podczas zderzeń.
+      \end{itemize}
+      \begin{block}{Przełom w obserwacjach}
+        W 2019 roku opublikowano pierwszą rekonstrukcję obrazu cienia czarnej dziury w galaktyce M87.
+      \end{block}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{czarna_dziura.png}
+      \scriptsize Obraz poglądowy — nie jest fotografią konkretnego obiektu.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 9. Promieniowanie Hawkinga
+\begin{frame}
+  \frametitle{Promieniowanie Hawkinga}
+  Stephen Hawking wykazał, że efekty kwantowe w pobliżu horyzontu zdarzeń prowadzą do emisji promieniowania.
+  \[
+    T_H = \frac{\hbar c^3}{8\pi G M k_B}
+  \]
+  \begin{itemize}
+    \item $T_H$ — temperatura Hawkinga, $\hbar$ — zredukowana stała Plancka,
+    \item $k_B$ — stała Boltzmanna.
+    \item Im mniejsza masa czarnej dziury, tym wyższa jej temperatura.
+  \end{itemize}
+  \begin{alertblock}{Konsekwencja teoretyczna}
+    W bardzo długiej skali czasu czarna dziura może tracić energię i stopniowo parować.
+  \end{alertblock}
+\end{frame}
+
+\section{Podsumowanie}
+% 10. Podsumowanie
+\begin{frame}
+  \frametitle{Podsumowanie}
+  \begin{enumerate}
+    \item Czarne dziury są obiektami o ekstremalnie silnej grawitacji.
+    \item Mogą powstawać w wyniku zapadania się masywnych gwiazd.
+    \item Ich kluczową granicą jest horyzont zdarzeń.
+    \item Badanie czarnych dziur pozwala testować ogólną teorię względności i poznawać Wszechświat.
+  \end{enumerate}
+  \begin{exampleblock}{Wniosek}
+    Czarne dziury nie są jedynie kosmicznymi osobliwościami — są naturalnymi laboratoriami ekstremalnej fizyki.
+  \end{exampleblock}
+  \vfill
+  \centering
+  \textbf{Dziękuję za uwagę!}
+\end{frame}
+
+\end{document}
