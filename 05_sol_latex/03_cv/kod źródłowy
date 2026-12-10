@@ -1,0 +1,224 @@
+% a mashup of hipstercv, friggeri and twenty cv
+% https://www.latextemplates.com/template/twenty-seconds-resumecv
+% https://www.latextemplates.com/template/friggeri-resume-cv
+
+\documentclass[lighthipster]{simplehipstercv}
+% available options are: darkhipster, lighthipster, pastel, allblack, grey, verylight, withoutsidebar
+
+\usepackage[utf8]{inputenc}
+\usepackage[default]{raleway}
+\usepackage[margin=1cm, a4paper]{geometry}
+
+%------------------------------------------------------------------ Variablen
+
+\newlength{\rightcolwidth}
+\newlength{\leftcolwidth}
+\setlength{\leftcolwidth}{0.23\textwidth}
+\setlength{\rightcolwidth}{0.75\textwidth}
+
+%------------------------------------------------------------------
+
+\title{Shrek - Professional CV}
+\author{Shrek}
+\date{2026}
+
+\pagestyle{empty}
+\begin{document}
+
+\thispagestyle{empty}
+
+%-------------------------------------------------------------
+
+\section*{Start}
+
+\simpleheader{headercolour}{Shrek}{Ogre}{Swamp Manager}{white}
+
+%------------------------------------------------
+
+% this has to be here so the paracols starts..
+\subsection*{}
+\vspace{4em}
+
+\setlength{\columnsep}{1.5cm}
+\columnratio{0.23}[0.75]
+\begin{paracol}{2}
+\hbadness5000
+
+\paracolbackgroundoptions
+
+\footnotesize
+{\setasidefontcolour
+\flushright
+
+\begin{center}
+    \roundpic{shrek.jpg}
+\end{center}
+
+\bg{cvgreen}{white}{About me}\\[0.5em]
+
+{\footnotesize
+Highly experienced ogre with over 300 years of experience in swamp management, conflict resolution and intimidating unwanted visitors. Independent, resourceful and exceptionally resistant to workplace stress. I believe that everyone deserves privacy, especially me.}
+
+\bigskip
+
+\bg{cvgreen}{white}{Personal}\\[0.5em]
+
+Shrek
+
+Nationality: Swampish
+
+Age: Approximately 300+
+
+Residence: Shrek's Swamp
+
+Marital status: Happily married
+
+\bigskip
+
+\bg{cvgreen}{white}{Areas of specialization}\\[0.5em]
+
+Swamp Management ~•~ Ogre Negotiations ~•~ Pest Control ~•~ Privacy Protection
+
+\bigskip
+
+\bg{cvgreen}{white}{Interests}\\[0.5em]
+
+Mud baths, solitude, onions, avoiding people, defending property rights.
+
+\bigskip
+
+\bg{cvgreen}{white}{Technical skills}\\[0.5em]
+
+\texttt{SwampOS} ~/~ \texttt{OgreScript} ~/~ \texttt{OnionDB}
+
+\texttt{HTML} ~/~ \texttt{CSS} ~/~ \texttt{AngryBirds}
+
+\texttt{Advanced Roaring} ~/~ \texttt{MudCAD}
+
+\vspace{4em}
+
+\infobubble{\faAt}{cvgreen}{white}{shrek@swamp.com}
+\infobubble{\faTwitter}{cvgreen}{white}{@RealShrek}
+\infobubble{\faFacebook}{cvgreen}{white}{Shrek Official}
+\infobubble{\faGithub}{cvgreen}{white}{swampmaster}
+
+\phantom{turn the page}
+\phantom{turn the page}
+}
+
+%-----------------------------------------------------------
+\switchcolumn
+
+\small
+\section*{Short Resumé}
+
+\begin{tabular}{r| p{0.5\textwidth} c}
+    \cvevent{2020--2026}{Supreme Swamp Manager}{CEO}{Far Far Away \color{cvred}}{Successfully managed a private wetland property, maintained ecological balance and prevented several unauthorized invasions. Introduced a strict NO TRESPASSING policy.}{shrek.png} \\
+    \cvevent{2010--2019}{Professional Ogre}{Freelancer}{Duloc \color{cvred}}{Provided specialized intimidation services. Successfully resolved disputes with knights, villagers and suspicious fairy-tale creatures.}{donkey.png}
+\end{tabular}
+
+\vspace{3em}
+
+\begin{minipage}[t]{0.35\textwidth}
+\section*{Degrees}
+
+\begin{tabular}{r p{0.6\textwidth} c}
+    \cvdegree{1720}{Swamp Management}{Ph.D.}{University of Far Far Away \color{headerblue}}{}{shrek.png} \\
+
+    \cvdegree{1710}{Advanced Ogre Studies}{M.A.}{Ogre Academy \color{headerblue}}{}{shrek.png} \\
+
+    \cvdegree{1700}{Onion Science}{B.A.}{Swamp Institute \color{headerblue}}{}{onion.png}
+\end{tabular}
+\end{minipage}\hfill
+
+\begin{minipage}[t]{0.3\textwidth}
+\section*{Programming}
+
+\begin{tabular}{r @{\hspace{0.5em}}l}
+    \bg{skilllabelcolour}{iconcolour}{OgreScript} & \barrule{0.9}{0.5em}{cvpurple}\\
+    \bg{skilllabelcolour}{iconcolour}{HTML} & \barrule{0.5}{0.5em}{cvgreen} \\
+    \bg{skilllabelcolour}{iconcolour}{CSS} & \barrule{0.4}{0.5em}{cvpurple} \\
+    \bg{skilllabelcolour}{iconcolour}{Negotiation} & \barrule{0.95}{0.5em}{cvgreen} \\
+    \bg{skilllabelcolour}{iconcolour}{Roaring} & \barrule{1}{0.5em}{cvpurple} \\
+\end{tabular}
+\end{minipage}
+
+\section*{Curriculum}
+
+\begin{tabular}{r| p{0.5\textwidth} c}
+    \cvevent{2020--2026}{Swamp Property Manager}{Owner}{Shrek's Swamp \color{cvred}}{Maintained exclusive control over the property. Successfully evicted Lord Farquaad's fairy-tale refugees. Implemented an effective anti-intruder system based on aggressive shouting.}{shrek.png} \\
+
+    \cvevent{2015--2019}{Rescue Specialist}{Freelance Ogre}{Dragon's Castle \color{cvred}}{Rescued Princess Fiona from a tower guarded by a dragon. Negotiated a highly unconventional employment contract involving marriage.}{fiona.png} \\
+
+    \cvevent{2010--2015}{Professional Pest Controller}{Senior Specialist}{Duloc \color{cvred}}{Eliminated unwanted fairy-tale creatures from private properties. Known for outstanding efficiency and a complete lack of patience.}{donkey.png}
+\end{tabular}
+
+\vspace{3em}
+
+\begin{minipage}[t]{0.3\textwidth}
+\section*{Certificates \& Grants}
+
+\begin{tabular}{>{\footnotesize\bfseries}r >{\footnotesize}p{0.55\textwidth}}
+    2010 & Certified Professional Ogre \\
+    2015 & Dragon Rescue Certificate \\
+    2020 & Swamp Management License \\
+    2024 & Award for Outstanding Roaring
+\end{tabular}
+
+\bigskip
+
+\section*{Languages}
+
+\begin{tabular}{l | ll}
+\textbf{Ogre} & C2 & {\phantom{x}\footnotesize native tongue} \\
+\textbf{English} & C2 & \pictofraction{\faCircle}{cvgreen}{4}{black!30}{0}{\tiny} \\
+\textbf{Donkey} & C1 & \pictofraction{\faCircle}{cvgreen}{3}{black!30}{1}{\tiny} \\
+\textbf{Dragonese} & B2 & \pictofraction{\faCircle}{cvgreen}{2}{black!30}{2}{\tiny}
+\end{tabular}
+
+\bigskip
+
+\end{minipage}\hfill
+
+\begin{minipage}[t]{0.3\textwidth}
+\section*{Publications}
+
+\begin{tabular}{>{\footnotesize\bfseries}r >{\footnotesize}p{0.7\textwidth}}
+    2022 & \emph{The Art of Being Alone: A Practical Guide to Swamp Privacy}, Swamp Press. \\
+
+    2018 & ``Onions Have Layers, People Have Problems'', in: \emph{Ogre Philosophy Monthly}.
+\end{tabular}
+
+\bigskip
+
+\section*{Talks}
+
+\begin{tabular}{>{\footnotesize\bfseries}r >{\footnotesize}p{0.6\textwidth}}
+    2025 & ``Why Everyone Should Stay Off My Swamp'', at: \emph{International Wetland Management Conference}, Far Far Away. \\
+
+    2023 & ``Onions: More Than Just an Ingredient'', at: \emph{Annual Ogre Symposium}.
+\end{tabular}
+
+\end{minipage}
+
+\vfill{}
+
+%----------------------------------------------------------------------------------------
+% FINAL FOOTER
+%----------------------------------------------------------------------------------------
+
+\setlength{\parindent}{0pt}
+\begin{minipage}[t]{\rightcolwidth}
+\begin{center}\fontfamily{\sfdefault}\selectfont \color{black!70}
+{\small Shrek \icon{\faEnvelopeO}{cvgreen}{} Shrek's Swamp
+\icon{\faMapMarker}{cvgreen}{} Far Far Away
+\icon{\faPhone}{cvgreen}{} 000/ONION-OGRE
+\newline
+\icon{\faAt}{cvgreen}{} \protect\url{shrek@swamp.com}
+}
+\end{center}
+\end{minipage}
+
+\end{paracol}
+
+\end{document}
