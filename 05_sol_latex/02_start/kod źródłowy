@@ -1,0 +1,240 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[normalem]{ulem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{pifont}
+\usepackage{tikz} 
+\usepackage{pgfplots} 
+\pgfplotsset{compat=1.18}
+\usepackage{amssymb} 
+\usepackage{pifont}
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc}
+\definecolor{codegray}{RGB}{240,240,240}
+\definecolor{framegray}{RGB}{180,180,180}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\definecolor{codegray}{RGB}{240,240,240}
+\definecolor{framegray}{RGB}{180,180,180}
+
+\lstdefinestyle{mystyle}{
+    language=Python,
+    backgroundcolor=\color{codegray},
+    frame=single,
+    rulecolor=\color{framegray},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numbers=none,
+    showstringspaces=false,
+    keepspaces=true,
+    tabsize=4,
+    xleftmargin=5pt,
+    xrightmargin=5pt,
+    framexleftmargin=5pt,
+    framexrightmargin=5pt,
+    aboveskip=10pt,
+    belowskip=10pt
+}
+
+\title{Jakiś ciekawy tytuł}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\subsection{Wstęp}
+
+W tej pracy przyjrzymy się najpopularniejszym nabojom snajperskim, oraz podstawom balistyki.
+
+\section{Nabój 338 LM}
+
+\subsection{.338 Lapua Magnum}
+
+.338 Lapua Magnum (8,6 × 70 mm lub 8,58 × 70 mm) jest nabojem karabinowym centralnego zapłonu, bez kryzy wystającej przeznaczonym dla karabinów wyborowych.
+
+Z uwagi na wysokie parametry balistyczne zdobywa także dużą popularność jako nabój do broni myśliwskiej.
+
+Projektantem naboju jest fińskie przedsiębiorstwo Lapua.
+
+\bigskip
+
+Nabój .338 Lapua Magnum jest kompromisem pomiędzy standardowymi nabojami NATO o kalibrach 7,62 mm NATO i 12,7 mm NATO pozwalającym zbudować karabin wyborowy o zasięgu skutecznym powyżej 1000 m, a jednocześnie wymiarach i masie mniejszej niż wkbw.
+
+Obecnie produkowana jest szeroka gama pocisków kalibru .338 przeznaczonych dla tego naboju.
+
+W wojsku najczęściej stosowany jest klasyczny nabój pełnopłaszczowy, rzadziej przeciwpancerny pocisk posiadający przebijalność 20 mm RHA z dystansu 200 m.
+
+Snajperzy policyjni i myśliwi używają dodatkowo amunicji o zwiększonej zdolności obalającej.
+
+\bigskip
+
+\textit{
+W świetle przedstawionych informacji zasadne
+\textbf{jest dalsze monitorowanie omawianych zagadnień}
+oraz analiza ich potencjalnych konsekwencji.
+\sout{
+Należy również uwzględnić, że skuteczne wdrażanie rekomendowanych działań wymaga zachowania odpowiednich procedur i standardów organizacyjnych.
+}
+}
+\bigskip
+
+\begin{itemize}
+\item \textbf{7,62×51 mm NATO (.308 Winchester)} -- jeden z najpopularniejszych kalibrów wyborowych i sportowych.
+\item \textbf{.300 Winchester Magnum (7,62×67 mm)} -- ceniony za większy zasięg i energię pocisku.
+\item \textbf{.338 Lapua Magnum (8,6×70 mm)} -- powszechnie stosowany do strzelań długodystansowych powyżej 1000 m.
+\end{itemize}
+
+\begin{enumerate}
+\item \textbf{5,56×45 mm NATO} -- standardowy kaliber pośredni używany m.in. w karabinkach M4 i HK416.
+\item \textbf{7,62×39 mm} -- klasyczny nabój pośredni stosowany w rodzinie karabinków AK-47 i AKM.
+\item \textbf{5,45×39 mm} -- radziecki/rosyjski kaliber pośredni wykorzystywany m.in. w karabinkach AK-74.
+\end{enumerate}
+
+\bigskip
+
+\begin{itemize}
+\item[\ding{51}] \textbf{7,62×51 mm NATO (.308 Winchester)}
+\item[\ding{51}] \textbf{.300 Winchester Magnum (7,62×67 mm)}
+\item[$\square$] \textbf{.338 Lapua Magnum (8,6×70 mm)}
+\item[$\square$] \textbf{5,56×45 mm NATO}
+\item[$\square$] \textbf{7,62×39 mm}
+\item[$\square$] \textbf{5,45×39 mm}
+\end{itemize}
+
+\section{Tabela}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Kaliber & Typ & Typowy skuteczny zasięg \\
+\midrule
+5,56×45 mm NATO & Pośredni & 500 m \\
+7,62×39 mm & Pośredni & 300--400 m \\
+5,45×39 mm & Pośredni & 500 m \\
+7,62×51 mm NATO (.308 Win) & Snajperski / pełnej mocy & 800--1000 m \\
+.300 Winchester Magnum & Snajperski & 1000--1200 m \\
+.338 Lapua Magnum & Snajperski dalekiego zasięgu & 1200--1500+ m \\
+\bottomrule
+\end{tabular}
+\caption{Porównanie kalibrów}
+\end{table}
+
+\section{Link}
+
+\href{http://colab.research.google.com}{Colab}
+
+\section{Prosty kalkulator energii kinetycznej dla .338 Lapua Magnum}
+
+Założenia:
+
+\begin{itemize}
+\item masa pocisku: \textbf{16,2 g}
+\item prędkość wylotowa: \textbf{900 m/s}
+\end{itemize}
+
+Wzór:
+
+\[
+E = \frac{1}{2}mv^2
+\]
+
+\begin{lstlisting}[style=mystyle]
+# Uproszczone obliczenie energii kinetycznej
+
+masa_g = 16.2
+predkosc = 900
+
+masa_kg = masa_g / 1000
+
+energia = 0.5 * masa_kg * predkosc**2
+
+print(f"Energia pocisku: {energia:.0f} J")
+\end{lstlisting}
+
+Przykładowy wynik:
+
+\texttt{Energia pocisku: 6561 J}
+
+\section{Szacunkowy czas lotu do celu}
+
+\begin{lstlisting}[style=mystyle]
+# Przyblizony czas lotu na dystansie 1000 m
+
+dystans = 1000
+predkosc = 900
+
+czas_lotu = dystans / predkosc
+
+print(f"Czas lotu: {czas_lotu:.2f} s")
+\end{lstlisting}
+
+Wynik:
+
+\texttt{Czas lotu: 1.11 s}
+
+\section{Wzory matematyczne}
+
+\subsection{Energia kinetyczna pocisku}
+
+\[
+E = \frac{1}{2}mv^2
+\]
+
+\subsection{Pęd pocisku}
+
+\[
+p = mv
+\]
+
+\subsection{Opad pocisku (bez uwzględnienia oporu powietrza)}
+
+\[
+h = \frac{1}{2}gt^2
+\]
+
+\subsection{Zasięg maksymalny (rzut ukośny bez oporu powietrza)}
+
+\[
+R = \frac{v_0^2 \sin(2\theta)}{g}
+\]
+
+\subsection{Wysokość maksymalna toru lotu}
+
+\[
+H = \frac{v_0^2 \sin^2(\theta)}{2g}
+\]
+
+\subsection{Czas lotu pocisku}
+
+\[
+T = \frac{2v_0 \sin(\theta)}{g}
+\]
+
+\begin{figure}[h] 
+\centering 
+\begin{tikzpicture} 
+\begin{axis}[ width=0.9
+\textwidth, height=0.55
+\textwidth, title={Rzut ukośny: porównanie z i bez oporu powietrza}, xlabel={Odległość (m)}, ylabel={Wysokość (m)}, xmin=0, xmax=260, ymin=0, ymax=67, grid=major, legend pos=north east ] % Bez oporu powietrza 
+\addplot[ blue, dashed, thick, domain=0:255, samples=200 ] {-0.0039*(x-127.5)^2 + 63.8}; 
+\addlegendentry{Bez oporu powietrza} % Z oporem powietrza 
+\addplot[ orange, thick, domain=0:123, samples=200 ] {-0.012*(x-74)^2 + 43.5}; \addlegendentry{Z oporem powietrza} 
+\end{axis} 
+\end{tikzpicture} \caption{Porównanie torów lotu pocisku z uwzględnieniem i bez uwzględnienia oporu powietrza}
+\label{fig:rzut_ukosny} 
+\end{figure}
+
+\href{run:transkrypcja.md}{Transkrypcja notatki o kropkach kwantowych}
+
+\end{document}
