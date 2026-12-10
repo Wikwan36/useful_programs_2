@@ -1,0 +1,1128 @@
+\documentclass[12pt,a4paper]{article}
+
+% Kodowanie i język
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+
+% Matematyka
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+
+% Formatowanie
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Analiza matematyczna}
+\fancyhead[R]{Lista 3}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Analiza matematyczna}}\\[0.3cm]
+    {\large \textbf{Lista zadań 3 -- rozwiązania}}\\[0.5cm]
+\end{center}
+
+\tableofcontents
+\newpage
+
+%================================================
+\section{Ciąg Fibonacciego}
+%================================================
+
+Dany jest ciąg określony rekurencyjnie:
+\[
+a_1=1,\qquad a_2=1,\qquad
+a_{n+2}=a_n+a_{n+1}.
+\]
+
+Należy wykazać, że
+\[
+a_n=\frac{1}{\sqrt{5}}
+\left[
+\left(\frac{1+\sqrt{5}}{2}\right)^n
+-
+\left(\frac{1-\sqrt{5}}{2}\right)^n
+\right].
+\]
+
+\textbf{Dowód.}
+
+Oznaczmy:
+\[
+\alpha=\frac{1+\sqrt{5}}{2},
+\qquad
+\beta=\frac{1-\sqrt{5}}{2}.
+\]
+
+Liczby te są pierwiastkami równania:
+\[
+x^2-x-1=0.
+\]
+
+Zatem:
+\[
+\alpha^2=\alpha+1,
+\qquad
+\beta^2=\beta+1.
+\]
+
+Rozważmy ciąg:
+\[
+b_n=\frac{\alpha^n-\beta^n}{\sqrt{5}}.
+\]
+
+Najpierw sprawdzamy dwa pierwsze wyrazy.
+
+Dla \(n=1\):
+\[
+b_1=\frac{\alpha-\beta}{\sqrt{5}}
+=\frac{\sqrt{5}}{\sqrt{5}}=1.
+\]
+
+Dla \(n=2\):
+\[
+b_2=\frac{\alpha^2-\beta^2}{\sqrt{5}}
+=\frac{(\alpha-\beta)(\alpha+\beta)}{\sqrt{5}}.
+\]
+
+Ponieważ:
+\[
+\alpha-\beta=\sqrt{5},
+\qquad
+\alpha+\beta=1,
+\]
+otrzymujemy:
+\[
+b_2=1.
+\]
+
+Teraz sprawdzamy zależność rekurencyjną:
+\[
+\begin{aligned}
+b_{n+2}
+&=\frac{\alpha^{n+2}-\beta^{n+2}}{\sqrt{5}}\\
+&=\frac{\alpha^n\alpha^2-\beta^n\beta^2}{\sqrt{5}}\\
+&=\frac{\alpha^n(\alpha+1)-\beta^n(\beta+1)}
+{\sqrt{5}}\\
+&=\frac{\alpha^{n+1}-\beta^{n+1}}{\sqrt{5}}
++\frac{\alpha^n-\beta^n}{\sqrt{5}}\\
+&=b_{n+1}+b_n.
+\end{aligned}
+\]
+
+Ciągi \((a_n)\) i \((b_n)\) mają więc te same dwa pierwsze wyrazy oraz tę samą zależność rekurencyjną.
+
+Na mocy zasady indukcji matematycznej:
+\[
+a_n=b_n.
+\]
+
+Ostatecznie:
+\[
+\boxed{
+a_n=\frac{1}{\sqrt{5}}
+\left[
+\left(\frac{1+\sqrt{5}}{2}\right)^n
+-
+\left(\frac{1-\sqrt{5}}{2}\right)^n
+\right]
+}
+\]
+
+%================================================
+\section{Dowody granic z definicji}
+%================================================
+
+\subsection{Podpunkt a}
+
+Należy wykazać:
+\[
+\lim_{n\to\infty}\frac{n^2-1}{n^2+1}=1.
+\]
+
+\textbf{Dowód z definicji.}
+
+Z definicji granicy ciągu musimy wykazać, że dla każdego
+\(\eps>0\) istnieje \(N\in\N\), takie że:
+\[
+n>N\implies
+\left|
+\frac{n^2-1}{n^2+1}-1
+\right|<\eps.
+\]
+
+Przekształcamy wyrażenie:
+\[
+\begin{aligned}
+\left|
+\frac{n^2-1}{n^2+1}-1
+\right|
+&=\left|
+\frac{n^2-1-n^2-1}{n^2+1}
+\right|\\
+&=\frac{2}{n^2+1}\\
+&<\frac{2}{n^2}.
+\end{aligned}
+\]
+
+Wystarczy zatem wybrać:
+\[
+N>\sqrt{\frac{2}{\eps}}.
+\]
+
+Wówczas dla każdego \(n>N\):
+\[
+\frac{2}{n^2}<\eps.
+\]
+
+Zatem:
+\[
+\boxed{\lim_{n\to\infty}\frac{n^2-1}{n^2+1}=1.}
+\]
+
+\subsection{Podpunkt b}
+
+Należy wykazać, że dla \(p>0\):
+\[
+\lim_{n\to\infty}\frac{1}{n^p}=0.
+\]
+
+\textbf{Dowód z definicji.}
+
+Dla dowolnego \(\eps>0\) chcemy znaleźć \(N\in\N\),
+takie że:
+\[
+n>N\implies
+\left|\frac{1}{n^p}-0\right|<\eps.
+\]
+
+Ponieważ \(p>0\), mamy:
+\[
+\frac{1}{n^p}<\eps
+\iff
+n^p>\frac{1}{\eps}
+\iff
+n>\left(\frac{1}{\eps}\right)^{1/p}.
+\]
+
+Wybieramy więc:
+\[
+N>\left(\frac{1}{\eps}\right)^{1/p}.
+\]
+
+Wówczas dla każdego \(n>N\):
+\[
+\left|\frac{1}{n^p}\right|<\eps.
+\]
+
+Otrzymujemy:
+\[
+\boxed{\lim_{n\to\infty}\frac{1}{n^p}=0.}
+\]
+
+\subsection{Podpunkt c}
+
+Należy wykazać:
+\[
+\lim_{n\to\infty}\frac{\sin(n!)}{\sqrt{n}}=0.
+\]
+
+\textbf{Dowód z definicji.}
+
+Korzystamy z nierówności:
+\[
+|\sin x|\leq 1.
+\]
+
+Dla każdego \(n\in\N\):
+\[
+\left|\frac{\sin(n!)}{\sqrt{n}}\right|
+\leq\frac{1}{\sqrt{n}}.
+\]
+
+Niech \(\eps>0\). Wybieramy:
+\[
+N>\frac{1}{\eps^2}.
+\]
+
+Wówczas dla \(n>N\):
+\[
+\left|\frac{\sin(n!)}{\sqrt{n}}\right|
+\leq\frac{1}{\sqrt{n}}
+<\eps.
+\]
+
+Z definicji granicy:
+\[
+\boxed{
+\lim_{n\to\infty}\frac{\sin(n!)}{\sqrt{n}}=0.
+}
+\]
+
+\subsection{Podpunkt d}
+
+Należy wykazać:
+\[
+\lim_{n\to\infty}
+\left(\sqrt{n+1}-\sqrt{n}\right)=0.
+\]
+
+\textbf{Dowód z definicji.}
+
+Usuwamy niewymierność z mianownika:
+\[
+\begin{aligned}
+\sqrt{n+1}-\sqrt{n}
+&=\frac{(\sqrt{n+1}-\sqrt{n})
+(\sqrt{n+1}+\sqrt{n})}
+{\sqrt{n+1}+\sqrt{n}}\\
+&=\frac{1}{\sqrt{n+1}+\sqrt{n}}.
+\end{aligned}
+\]
+
+Zatem:
+\[
+0<\sqrt{n+1}-\sqrt{n}
+<\frac{1}{2\sqrt{n}}.
+\]
+
+Dla dowolnego \(\eps>0\) wybieramy:
+\[
+N>\frac{1}{4\eps^2}.
+\]
+
+Wtedy dla każdego \(n>N\):
+\[
+\left|\sqrt{n+1}-\sqrt{n}\right|
+<\frac{1}{2\sqrt{n}}<\eps.
+\]
+
+Ostatecznie:
+\[
+\boxed{
+\lim_{n\to\infty}
+(\sqrt{n+1}-\sqrt{n})=0.
+}
+\]
+
+%================================================
+\section{Zbieżność ciągu geometrycznego}
+%================================================
+
+Należy wykazać z definicji, że ciąg geometryczny
+\((q^n)\) jest zbieżny do zera dla:
+\[
+q\in(-1,1),
+\]
+oraz rozbieżny do nieskończoności dla:
+\[
+q>1.
+\]
+
+\textbf{Przypadek pierwszy: \(\boldsymbol{-1<q<1}\).}
+
+Chcemy wykazać:
+\[
+\lim_{n\to\infty}q^n=0.
+\]
+
+Jeżeli \(q=0\), teza jest oczywista.
+
+Dla \(0<|q|<1\) oznaczmy:
+\[
+r=\frac{1}{|q|}>1.
+\]
+
+Wówczas:
+\[
+r=1+(r-1).
+\]
+
+Z nierówności Bernoulliego:
+\[
+r^n=(1+(r-1))^n
+\geq 1+n(r-1).
+\]
+
+Stąd:
+\[
+|q|^n=\frac{1}{r^n}
+\leq\frac{1}{1+n(r-1)}.
+\]
+
+Niech \(\eps>0\). Wybieramy \(N\) tak, aby:
+\[
+N>\frac{1/\eps-1}{r-1}.
+\]
+
+Dla każdego \(n>N\):
+\[
+|q^n|=|q|^n
+\leq\frac{1}{1+n(r-1)}<\eps.
+\]
+
+Zatem:
+\[
+\boxed{\lim_{n\to\infty}q^n=0.}
+\]
+
+\textbf{Przypadek drugi: \(\boldsymbol{q>1}\).}
+
+Chcemy wykazać, że:
+\[
+\lim_{n\to\infty}q^n=+\infty.
+\]
+
+Zapisujemy:
+\[
+q=1+(q-1).
+\]
+
+Z nierówności Bernoulliego:
+\[
+q^n=(1+(q-1))^n
+\geq 1+n(q-1).
+\]
+
+Niech \(M>0\). Wybieramy:
+\[
+N>\frac{M-1}{q-1}.
+\]
+
+Wówczas dla każdego \(n>N\):
+\[
+q^n\geq 1+n(q-1)>M.
+\]
+
+Z definicji granicy niewłaściwej:
+\[
+\boxed{\lim_{n\to\infty}q^n=+\infty.}
+\]
+
+%================================================
+\section{Granica ciągu a granica jego modułu}
+%================================================
+
+Należy wykazać:
+\[
+\lim_{n\to\infty}a_n=0
+\iff
+\lim_{n\to\infty}|a_n|=0.
+\]
+
+\textbf{Dowód.}
+
+Korzystamy z faktu, że dla dowolnego \(a_n\in\R\):
+\[
+|a_n-0|=||a_n|-0|=|a_n|.
+\]
+
+Z definicji granicy:
+\[
+\lim_{n\to\infty}a_n=0
+\]
+oznacza, że dla każdego \(\eps>0\) istnieje \(N\in\N\),
+takie że:
+\[
+n>N\implies |a_n-0|<\eps.
+\]
+
+Jednak:
+\[
+|a_n-0|=|a_n|.
+\]
+
+Dlatego warunek ten jest równoważny:
+\[
+n>N\implies ||a_n|-0|<\eps,
+\]
+czyli:
+\[
+\lim_{n\to\infty}|a_n|=0.
+\]
+
+W obie strony otrzymujemy:
+\[
+\boxed{
+\lim_{n\to\infty}a_n=0
+\iff
+\lim_{n\to\infty}|a_n|=0.
+}
+\]
+
+%================================================
+\section{Iloczyn ciągu zbieżnego do zera i ciągu ograniczonego}
+%================================================
+
+Należy wykazać, że jeżeli:
+\[
+a_n\to 0
+\]
+oraz ciąg \((b_n)\) jest ograniczony, to:
+\[
+\lim_{n\to\infty}a_nb_n=0.
+\]
+
+\textbf{Dowód.}
+
+Ponieważ ciąg \((b_n)\) jest ograniczony, istnieje
+stała \(M>0\), taka że:
+\[
+|b_n|\leq M
+\]
+dla każdego \(n\in\N\).
+
+Z założenia:
+\[
+\lim_{n\to\infty}a_n=0.
+\]
+
+Zatem dla dowolnego \(\eps>0\) istnieje \(N\in\N\),
+takie że dla \(n>N\):
+\[
+|a_n|<\frac{\eps}{M}.
+\]
+
+Korzystając z ograniczoności ciągu \((b_n)\), otrzymujemy:
+\[
+\begin{aligned}
+|a_nb_n-0|
+&=|a_n||b_n|\\
+&\leq M|a_n|\\
+&<M\cdot\frac{\eps}{M}\\
+&=\eps.
+\end{aligned}
+\]
+
+Z definicji granicy:
+\[
+\boxed{\lim_{n\to\infty}a_nb_n=0.}
+\]
+
+%================================================
+\section{Rozbieżność ciągu}
+%================================================
+
+Dany jest ciąg:
+\[
+a_n=(-1)^{1+2+\ldots+n}\frac{n}{n+1}.
+\]
+
+Należy wykazać, że ciąg jest rozbieżny.
+
+\textbf{Dowód.}
+
+Korzystamy ze wzoru na sumę pierwszych \(n\) liczb naturalnych:
+\[
+1+2+\ldots+n=\frac{n(n+1)}{2}.
+\]
+
+Zatem:
+\[
+a_n=(-1)^{\frac{n(n+1)}{2}}\frac{n}{n+1}.
+\]
+
+Rozważmy dwa podciągi.
+
+Dla \(n=4k+1\), gdzie \(k\in\N_0\):
+\[
+\frac{n(n+1)}{2}
+=\frac{(4k+1)(4k+2)}{2}
+=(4k+1)(2k+1).
+\]
+
+Jest to liczba nieparzysta, więc:
+\[
+a_{4k+1}=-\frac{4k+1}{4k+2}.
+\]
+
+W konsekwencji:
+\[
+\lim_{k\to\infty}a_{4k+1}=-1.
+\]
+
+Dla \(n=4k+3\):
+\[
+\frac{n(n+1)}{2}
+=\frac{(4k+3)(4k+4)}{2}
+=(4k+3)(2k+2).
+\]
+
+Jest to liczba parzysta, więc:
+\[
+a_{4k+3}=\frac{4k+3}{4k+4}.
+\]
+
+W konsekwencji:
+\[
+\lim_{k\to\infty}a_{4k+3}=1.
+\]
+
+Otrzymaliśmy dwa podciągi o różnych granicach:
+\[
+\lim_{k\to\infty}a_{4k+1}=-1,
+\qquad
+\lim_{k\to\infty}a_{4k+3}=1.
+\]
+
+Gdyby ciąg \((a_n)\) był zbieżny, wszystkie jego
+podciągi musiałyby mieć tę samą granicę.
+
+Ponieważ tak nie jest:
+\[
+\boxed{\text{Ciąg }(a_n)\text{ jest rozbieżny.}}
+\]
+
+%================================================
+\section{Obliczanie granic ciągów}
+%================================================
+
+\subsection{Podpunkt a}
+
+Dany jest ciąg:
+\[
+a_n=
+\frac{b_kn^k+b_{k-1}n^{k-1}+\ldots+b_1n+b_0}
+{c_kn^k+c_{k-1}n^{k-1}+\ldots+c_1n+c_0},
+\qquad c_k\neq 0.
+\]
+
+Dzielimy licznik i mianownik przez \(n^k\):
+\[
+a_n=
+\frac{
+b_k+\frac{b_{k-1}}{n}+\ldots+\frac{b_1}{n^{k-1}}
++\frac{b_0}{n^k}
+}{
+c_k+\frac{c_{k-1}}{n}+\ldots+\frac{c_1}{n^{k-1}}
++\frac{c_0}{n^k}
+}.
+\]
+
+Ponieważ dla każdego \(j>0\):
+\[
+\lim_{n\to\infty}\frac{1}{n^j}=0,
+\]
+otrzymujemy:
+\[
+\boxed{\lim_{n\to\infty}a_n=\frac{b_k}{c_k}.}
+\]
+
+\subsection{Podpunkt b}
+
+Obliczamy:
+\[
+\lim_{n\to\infty}
+\frac{(2n+1)!-(2n-1)!}{(2n)!\,n}.
+\]
+
+Wyłączamy \((2n-1)!\) przed nawias:
+\[
+a_n=
+\frac{(2n-1)!\left[(2n+1)(2n)-1\right]}
+{(2n)(2n-1)!\,n}.
+\]
+
+Skracamy silnie:
+\[
+a_n=\frac{4n^2+2n-1}{2n^2}.
+\]
+
+Dzielimy przez \(n^2\):
+\[
+a_n=2+\frac{1}{n}-\frac{1}{2n^2}.
+\]
+
+Zatem:
+\[
+\boxed{\lim_{n\to\infty}a_n=2.}
+\]
+
+\subsection{Podpunkt c}
+
+Obliczamy:
+\[
+\lim_{n\to\infty}
+\frac{(n+1)^3-(n-1)^3}
+{(n+1)^2+(n-1)^2}.
+\]
+
+Rozwijamy nawiasy:
+\[
+(n+1)^3=n^3+3n^2+3n+1,
+\]
+\[
+(n-1)^3=n^3-3n^2+3n-1.
+\]
+
+Licznik:
+\[
+(n+1)^3-(n-1)^3=6n^2+2.
+\]
+
+Mianownik:
+\[
+(n+1)^2+(n-1)^2=2n^2+2.
+\]
+
+Otrzymujemy:
+\[
+a_n=\frac{6n^2+2}{2n^2+2}.
+\]
+
+Dzielimy przez \(n^2\):
+\[
+a_n=
+\frac{6+\frac{2}{n^2}}
+{2+\frac{2}{n^2}}.
+\]
+
+Wobec tego:
+\[
+\boxed{\lim_{n\to\infty}a_n=3.}
+\]
+
+\subsection{Podpunkt d}
+
+Obliczamy:
+\[
+\lim_{n\to\infty}
+\frac{1^2+2^2+\ldots+n^2}{n^3}.
+\]
+
+Korzystamy ze wzoru na sumę kwadratów:
+\[
+1^2+2^2+\ldots+n^2
+=\frac{n(n+1)(2n+1)}{6}.
+\]
+
+Podstawiamy:
+\[
+a_n=\frac{n(n+1)(2n+1)}{6n^3}.
+\]
+
+Po uproszczeniu:
+\[
+a_n=
+\frac{(n+1)(2n+1)}{6n^2}.
+\]
+
+Dzielimy licznik i mianownik przez \(n^2\):
+\[
+a_n=
+\frac{\left(1+\frac{1}{n}\right)
+\left(2+\frac{1}{n}\right)}{6}.
+\]
+
+Zatem:
+\[
+\boxed{\lim_{n\to\infty}a_n=\frac{1}{3}.}
+\]
+
+\subsection{Podpunkt e}
+
+Obliczamy:
+\[
+\lim_{n\to\infty}
+\frac{4^{n-2}+2^{n+1}-3}
+{2^{2n+1}-2^n+1}.
+\]
+
+Zauważamy, że:
+\[
+4^{n-2}=2^{2n-4}.
+\]
+
+Dzielimy licznik i mianownik przez \(2^{2n+1}\):
+\[
+a_n=
+\frac{
+\frac{1}{32}
++\frac{1}{2^n}
+-\frac{3}{2^{2n+1}}
+}{
+1-\frac{1}{2^{n+1}}
++\frac{1}{2^{2n+1}}
+}.
+\]
+
+Ponieważ:
+\[
+\lim_{n\to\infty}\frac{1}{2^n}=0,
+\]
+otrzymujemy:
+\[
+\boxed{\lim_{n\to\infty}a_n=\frac{1}{32}.}
+\]
+
+\subsection{Podpunkt f}
+
+Obliczamy:
+\[
+\lim_{n\to\infty}
+\sqrt{n}\left(\sqrt{n+1}-\sqrt{n}\right).
+\]
+
+Usuwamy niewymierność:
+\[
+a_n=
+\sqrt{n}\cdot
+\frac{(\sqrt{n+1}-\sqrt{n})
+(\sqrt{n+1}+\sqrt{n})}
+{\sqrt{n+1}+\sqrt{n}}.
+\]
+
+Otrzymujemy:
+\[
+a_n=\frac{\sqrt{n}}{\sqrt{n+1}+\sqrt{n}}.
+\]
+
+Dzielimy licznik i mianownik przez \(\sqrt{n}\):
+\[
+a_n=
+\frac{1}{\sqrt{1+\frac{1}{n}}+1}.
+\]
+
+Zatem:
+\[
+\boxed{\lim_{n\to\infty}a_n=\frac{1}{2}.}
+\]
+
+\subsection{Podpunkt g}
+
+Obliczamy:
+\[
+\lim_{n\to\infty}
+\left(\sqrt{n^2+n}-\sqrt{n^2-n}\right).
+\]
+
+Usuwamy niewymierność:
+\[
+a_n=
+\frac{
+(n^2+n)-(n^2-n)
+}{
+\sqrt{n^2+n}+\sqrt{n^2-n}
+}.
+\]
+
+Po uproszczeniu:
+\[
+a_n=
+\frac{2n}{
+\sqrt{n^2+n}+\sqrt{n^2-n}
+}.
+\]
+
+Wyłączamy \(n^2\) spod pierwiastków:
+\[
+a_n=
+\frac{2n}{
+n\sqrt{1+\frac{1}{n}}
++n\sqrt{1-\frac{1}{n}}
+}.
+\]
+
+Skracamy przez \(n\):
+\[
+a_n=
+\frac{2}{
+\sqrt{1+\frac{1}{n}}
++\sqrt{1-\frac{1}{n}}
+}.
+\]
+
+Stąd:
+\[
+\boxed{\lim_{n\to\infty}a_n=1.}
+\]
+
+\subsection{Podpunkt h}
+
+Obliczamy:
+\[
+\lim_{n\to\infty}
+\left(
+\frac{1}{\sqrt{n^2+1}}
++\frac{1}{\sqrt{n^2+2}}
++\ldots+
+\frac{1}{\sqrt{n^2+n}}
+\right).
+\]
+
+Zapisujemy sumę w postaci:
+\[
+a_n=\sum_{k=1}^{n}\frac{1}{\sqrt{n^2+k}}.
+\]
+
+Ponieważ dla \(1\leq k\leq n\):
+\[
+n^2+1\leq n^2+k\leq n^2+n,
+\]
+otrzymujemy:
+\[
+\frac{1}{\sqrt{n^2+n}}
+\leq
+\frac{1}{\sqrt{n^2+k}}
+\leq
+\frac{1}{\sqrt{n^2+1}}.
+\]
+
+Sumując \(n\) takich nierówności:
+\[
+\frac{n}{\sqrt{n^2+n}}
+\leq a_n\leq
+\frac{n}{\sqrt{n^2+1}}.
+\]
+
+Przekształcamy:
+\[
+\frac{1}{\sqrt{1+\frac{1}{n}}}
+\leq a_n\leq
+\frac{1}{\sqrt{1+\frac{1}{n^2}}}.
+\]
+
+Obie strony nierówności dążą do \(1\).
+Z twierdzenia o trzech ciągach:
+\[
+\boxed{\lim_{n\to\infty}a_n=1.}
+\]
+
+\subsection{Podpunkt i}
+
+Obliczamy:
+\[
+\lim_{n\to\infty}\left(1-\frac{1}{n}\right)^n.
+\]
+
+Korzystamy z podstawowej granicy:
+\[
+\lim_{n\to\infty}\left(1+\frac{x}{n}\right)^n=e^x.
+\]
+
+W naszym przypadku:
+\[
+x=-1.
+\]
+
+Zatem:
+\[
+\boxed{
+\lim_{n\to\infty}
+\left(1-\frac{1}{n}\right)^n
+=e^{-1}=\frac{1}{e}.
+}
+\]
+
+\subsection{Podpunkt j}
+
+Obliczamy:
+\[
+\lim_{n\to\infty}\left(1-\frac{1}{n^2}\right)^n.
+\]
+
+Przekształcamy:
+\[
+a_n=
+\left[
+\left(1-\frac{1}{n^2}\right)^{n^2}
+\right]^{1/n}.
+\]
+
+Z podstawowej granicy:
+\[
+\lim_{n\to\infty}
+\left(1-\frac{1}{n^2}\right)^{n^2}
+=e^{-1}.
+\]
+
+Ponadto:
+\[
+\lim_{n\to\infty}\frac{1}{n}=0.
+\]
+
+Wobec tego:
+\[
+a_n\longrightarrow (e^{-1})^0=1.
+\]
+
+Zatem:
+\[
+\boxed{\lim_{n\to\infty}
+\left(1-\frac{1}{n^2}\right)^n=1.}
+\]
+
+\subsection{Podpunkt k}
+
+Obliczamy:
+\[
+\lim_{n\to\infty}n^{1/n}.
+\]
+
+Korzystamy z logarytmu naturalnego:
+\[
+a_n=e^{\ln(n^{1/n})}
+=e^{\frac{\ln n}{n}}.
+\]
+
+Wiemy, że:
+\[
+\lim_{n\to\infty}\frac{\ln n}{n}=0.
+\]
+
+Można to również uzasadnić nierównością:
+\[
+0\leq\ln n\leq 2\sqrt{n}
+\]
+dla \(n\geq 1\), z której wynika:
+\[
+0\leq\frac{\ln n}{n}
+\leq\frac{2}{\sqrt{n}}\longrightarrow 0.
+\]
+
+Ostatecznie:
+\[
+\boxed{\lim_{n\to\infty}n^{1/n}=e^0=1.}
+\]
+
+%================================================
+\section{Granica pierwiastka ze średniej potęg}
+%================================================
+
+Dany jest ciąg \((a_n)\), który jest niemalejący,
+ma wyrazy dodatnie i jest zbieżny do liczby \(g\).
+
+Należy wykazać, że:
+\[
+\lim_{n\to\infty}
+\sqrt[n]{a_1^n+a_2^n+\ldots+a_n^n}=g.
+\]
+
+\textbf{Dowód.}
+
+Ponieważ ciąg jest niemalejący, dla każdego
+\(k\leq n\) zachodzi:
+\[
+a_k\leq a_n.
+\]
+
+Ponadto zbieżność ciągu do \(g\) oznacza, że:
+\[
+a_n\leq g.
+\]
+
+Wobec tego:
+\[
+a_1^n+a_2^n+\ldots+a_n^n
+\leq ng^n.
+\]
+
+Z drugiej strony, ponieważ ciąg jest niemalejący:
+\[
+a_1\leq a_2\leq\ldots\leq a_n.
+\]
+
+Stąd:
+\[
+a_1^n+a_2^n+\ldots+a_n^n
+\geq a_1^n.
+\]
+
+Aby uzyskać dokładniejszą dolną granicę, skorzystamy
+bezpośrednio ze zbieżności ciągu.
+
+Niech \(\eps>0\) i \(0<\eps<g\).
+
+Z definicji granicy istnieje \(N\in\N\), takie że:
+\[
+n>N\implies a_n>g-\eps.
+\]
+
+Dla każdego \(k>N\), ze względu na monotoniczność:
+\[
+a_k\geq a_{N+1}>g-\eps.
+\]
+
+Zatem dla \(n>N\):
+\[
+\begin{aligned}
+a_1^n+\ldots+a_n^n
+&\geq a_{N+1}^n+\ldots+a_n^n\\
+&>(n-N)(g-\eps)^n.
+\end{aligned}
+\]
+
+Wyciągamy pierwiastek stopnia \(n\):
+\[
+\sqrt[n]{a_1^n+\ldots+a_n^n}
+>
+\sqrt[n]{n-N}\,(g-\eps).
+\]
+
+Z drugiej strony:
+\[
+\sqrt[n]{a_1^n+\ldots+a_n^n}
+\leq \sqrt[n]{ng^n}
+=\sqrt[n]{n}\,g.
+\]
+
+Otrzymujemy nierówność:
+\[
+\sqrt[n]{n-N}\,(g-\eps)
+<
+\sqrt[n]{a_1^n+\ldots+a_n^n}
+\leq
+\sqrt[n]{n}\,g.
+\]
+
+Ponieważ:
+\[
+\lim_{n\to\infty}\sqrt[n]{n-N}=1,
+\qquad
+\lim_{n\to\infty}\sqrt[n]{n}=1,
+\]
+z twierdzenia o trzech ciągach wynika:
+\[
+g-\eps
+\leq
+\liminf_{n\to\infty}
+\sqrt[n]{a_1^n+\ldots+a_n^n}
+\]
+oraz:
+\[
+\limsup_{n\to\infty}
+\sqrt[n]{a_1^n+\ldots+a_n^n}
+\leq g.
+\]
+
+Ponieważ \(\eps>0\) można wybrać dowolnie małe,
+otrzymujemy:
+\[
+\boxed{
+\lim_{n\to\infty}
+\sqrt[n]{a_1^n+a_2^n+\ldots+a_n^n}=g.
+}
+\]
+
+\end{document}
