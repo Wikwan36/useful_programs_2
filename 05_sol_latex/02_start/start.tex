@@ -11,17 +11,10 @@
 \usepackage{xcolor}
 \usepackage{listings}
 \usepackage{pifont}
-\usepackage{tikz} 
-\usepackage{pgfplots} 
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{amssymb}
 \pgfplotsset{compat=1.18}
-\usepackage{amssymb} 
-\usepackage{pifont}
-\usepackage[utf8]{inputenc} 
-\usepackage[T1]{fontenc}
-\definecolor{codegray}{RGB}{240,240,240}
-\definecolor{framegray}{RGB}{180,180,180}
-\usepackage{xcolor}
-\usepackage{listings}
 
 \definecolor{codegray}{RGB}{240,240,240}
 \definecolor{framegray}{RGB}{180,180,180}
@@ -54,13 +47,13 @@
 
 \subsection{Wstęp}
 
-W tej pracy przyjrzymy się najpopularniejszym nabojom snajperskim, oraz podstawom balistyki.
+W tej pracy przyjrzymy się najpopularniejszym nabojom snajperskim oraz podstawom balistyki. Opis ruchu pocisku można rozpocząć od zależności między jego masą i prędkością: energia kinetyczna jest opisana wzorem \(E_k = \frac{1}{2}mv^2\). Wielkością charakteryzującą ruch jest również pęd, który wyraża zależność \(p = mv\). W uproszczonym opisie ruchu pod wpływem grawitacji przemieszczenie pionowe zależy natomiast od czasu zgodnie z relacją \(h = \frac{1}{2}gt^2\), przy założeniu początkowej prędkości pionowej równej zero.
 
 \section{Nabój 338 LM}
 
 \subsection{.338 Lapua Magnum}
 
-.338 Lapua Magnum (8,6 × 70 mm lub 8,58 × 70 mm) jest nabojem karabinowym centralnego zapłonu, bez kryzy wystającej przeznaczonym dla karabinów wyborowych.
+.338 Lapua Magnum (8,6 × 70 mm lub 8,58 × 70 mm) jest nabojem karabinowym centralnego zapłonu, bez kryzy wystającej, przeznaczonym dla karabinów wyborowych.
 
 Z uwagi na wysokie parametry balistyczne zdobywa także dużą popularność jako nabój do broni myśliwskiej.
 
@@ -68,7 +61,7 @@ Projektantem naboju jest fińskie przedsiębiorstwo Lapua.
 
 \bigskip
 
-Nabój .338 Lapua Magnum jest kompromisem pomiędzy standardowymi nabojami NATO o kalibrach 7,62 mm NATO i 12,7 mm NATO pozwalającym zbudować karabin wyborowy o zasięgu skutecznym powyżej 1000 m, a jednocześnie wymiarach i masie mniejszej niż wkbw.
+Nabój .338 Lapua Magnum jest kompromisem pomiędzy standardowymi nabojami NATO o kalibrach 7,62 mm NATO i 12,7 mm NATO, pozwalającym zbudować karabin wyborowy o zasięgu skutecznym powyżej 1000 m, a jednocześnie wymiarach i masie mniejszej niż wkbw.
 
 Obecnie produkowana jest szeroka gama pocisków kalibru .338 przeznaczonych dla tego naboju.
 
@@ -221,18 +214,30 @@ H = \frac{v_0^2 \sin^2(\theta)}{2g}
 T = \frac{2v_0 \sin(\theta)}{g}
 \]
 
-\begin{figure}[h] 
-\centering 
-\begin{tikzpicture} 
-\begin{axis}[ width=0.9
-\textwidth, height=0.55
-\textwidth, title={Rzut ukośny: porównanie z i bez oporu powietrza}, xlabel={Odległość (m)}, ylabel={Wysokość (m)}, xmin=0, xmax=260, ymin=0, ymax=67, grid=major, legend pos=north east ] % Bez oporu powietrza 
-\addplot[ blue, dashed, thick, domain=0:255, samples=200 ] {-0.0039*(x-127.5)^2 + 63.8}; 
-\addlegendentry{Bez oporu powietrza} % Z oporem powietrza 
-\addplot[ orange, thick, domain=0:123, samples=200 ] {-0.012*(x-74)^2 + 43.5}; \addlegendentry{Z oporem powietrza} 
-\end{axis} 
-\end{tikzpicture} \caption{Porównanie torów lotu pocisku z uwzględnieniem i bez uwzględnienia oporu powietrza}
-\label{fig:rzut_ukosny} 
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\textwidth,
+    height=0.55\textwidth,
+    title={Rzut ukośny: porównanie z i bez oporu powietrza},
+    xlabel={Odległość (m)},
+    ylabel={Wysokość (m)},
+    xmin=0, xmax=260,
+    ymin=0, ymax=67,
+    grid=major,
+    legend pos=north east
+]
+\addplot[blue, dashed, thick, domain=0:255, samples=200]
+    {-0.0039*(x-127.5)^2 + 63.8};
+\addlegendentry{Bez oporu powietrza}
+\addplot[orange, thick, domain=0:123, samples=200]
+    {-0.012*(x-74)^2 + 43.5};
+\addlegendentry{Z oporem powietrza}
+\end{axis}
+\end{tikzpicture}
+\caption{Porównanie torów lotu pocisku z uwzględnieniem i bez uwzględnienia oporu powietrza}
+\label{fig:rzut_ukosny}
 \end{figure}
 
 \href{run:transkrypcja.md}{Transkrypcja notatki o kropkach kwantowych}
