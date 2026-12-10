@@ -2,8 +2,8 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/edukacja/
+file:///C:/Users/368811/Desktop/edukacja.html
     
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/edukacja
+https://github.com/Wikwan36/edukacja
