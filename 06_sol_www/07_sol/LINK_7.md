@@ -2,8 +2,8 @@
 
 ## Strona
 
-file:///C:/Users/368811/Desktop/zadanie7.html
+https://wikwan36.github.io/api/
 
 ## Repozytorium
 
-https://github.com/Wikwan36/zadanie7
+https://github.com/Wikwan36/api
