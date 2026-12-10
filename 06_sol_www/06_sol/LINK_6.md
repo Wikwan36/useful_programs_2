@@ -2,8 +2,8 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/quiz/
+file:///C:/Users/368811/Desktop/quiz.html
 
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/quiz
+https://github.com/Wikwan36/quiz
