@@ -2,8 +2,8 @@
 
 ## Strona
 
-file:///C:/Users/368811/Desktop/quiz.html
+https://wikwan36.github.io/quize/
 
 ## Repozytorium
 
-https://github.com/Wikwan36/quiz
+https://github.com/Wikwan36/quize
