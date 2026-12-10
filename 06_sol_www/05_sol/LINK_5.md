@@ -2,8 +2,8 @@
 
 ## Strona
 
-file:///C:/Users/368811/Desktop/edukacja.html
+https://wikwan36.github.io/education/
     
 ## Repozytorium
 
-https://github.com/Wikwan36/edukacja
+https://github.com/Wikwan36/education
